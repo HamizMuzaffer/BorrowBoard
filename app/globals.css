@@ -425,6 +425,39 @@ body{margin:0}
 @keyframes pop-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
 @media (max-width:560px){.umenu-name{display:none}.umenu-btn{padding-right:10px}}
 
+/* ---------- notifications bell ---------- */
+.nbell{position:relative;margin-right:-16px}
+.nbell-loading{display:block;width:44px;height:44px;border-radius:50%;background:var(--ink-2)}
+.nbell-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,243,236,.22);background:var(--ink-2);color:var(--paper);cursor:pointer;transition:border-color .2s,background .2s}
+.nbell-btn:hover,.nbell-btn[aria-expanded=true]{border-color:var(--mint);background:var(--ink-3)}
+.nbell-btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.nbell-count{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:700 11px/20px var(--f-body);text-align:center;border:2px solid var(--ink)}
+.nbell-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(380px,calc(100vw - 32px));background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -20px rgba(12,38,33,.45),0 2px 6px rgba(12,38,33,.08);padding:8px;animation:pop-in .16s ease-out both}
+.nbell-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.nbell-head b{font:700 16px var(--f-display)}
+.nbell-all{min-height:32px;padding:0 10px;border-radius:999px;border:0;background:none;color:var(--mint-ink);font:700 13px var(--f-body);cursor:pointer}
+.nbell-all:hover,.nbell-all:focus-visible{background:var(--paper);outline:0}
+.nbell-all:disabled{opacity:.6;cursor:progress}
+.nbell-empty{margin:0;padding:18px 12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.nbell-list{list-style:none;margin:0;padding:0;max-height:min(440px,calc(100vh - 160px));overflow-y:auto;overscroll-behavior:contain}
+.nbell-list a,.nbell-list button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px;border-radius:12px;border:0;background:none;color:var(--text);text-decoration:none;text-align:left;font:400 14px/1.45 var(--f-body);cursor:pointer}
+.nbell-list a:hover,.nbell-list button:hover,.nbell-list a:focus-visible,.nbell-list button:focus-visible{background:var(--paper);outline:0}
+.nbell-list li.unread a,.nbell-list li.unread button{background:#F4FBF7}
+.nbell-list li.unread a:hover,.nbell-list li.unread button:hover{background:var(--green-bg)}
+.nbell-txt{flex:1;min-width:0}
+.nbell-txt b{font-weight:700}
+.nbell-txt small{display:block;margin-top:2px;font:500 11.5px var(--f-mono);color:var(--muted)}
+.nbell-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--grey-bg);color:var(--grey)}
+.nbell-ic.k-requested{background:var(--blue-bg);color:var(--blue)}
+.nbell-ic.k-approved,.nbell-ic.k-returned{background:var(--green-bg);color:var(--green)}
+.nbell-ic.k-declined,.nbell-ic.k-removed{background:var(--amber-bg);color:var(--amber)}
+.nbell-ic.k-overdue{background:var(--red-soft);color:var(--red-ink)}
+.nbell-list li:has(.k-overdue) small{color:var(--red-ink);font-weight:700}
+.nbell-dot{flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--mint-ink)}
+.ntoasts{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ntoast{pointer-events:auto;max-width:340px;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--paper);border:1.5px solid var(--mint);box-shadow:0 18px 36px -14px rgba(12,38,33,.6);font:600 14px/1.4 var(--f-body);text-decoration:none;animation:pop-in .2s ease-out both}
+.ntoast:hover{background:var(--ink-3)}
+
 /* ---------- profile ---------- */
 .narrow-wide{max-width:720px;display:flex;flex-direction:column;gap:16px}
 .narrow-wide .summary{margin:4px 0 0}
@@ -448,7 +481,10 @@ body{margin:0}
   .appbar-in{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px;gap:12px}
   .appbar .logo-word{font-size:20px}
   .appbar .logo svg{width:30px;height:30px}
-  .umenu{margin-left:auto}
+  .nbell{margin-left:auto;margin-right:-4px}
+  .nbell-pop{position:fixed;top:62px;left:12px;right:12px;width:auto}
+  .ntoasts{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .ntoast{max-width:none}
   .appnav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:4px;display:flex;justify-content:space-around;align-items:flex-end;
     background:rgba(12,38,33,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--ink-3);
     padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
