@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2621">
+<title>BorrowBoard · Offline</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{display:flex;align-items:center;justify-content:center;padding:32px;
+    background:#0C2621;color:#F5F3EC;text-align:center;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:340px}
+  svg{width:64px;height:64px;margin-bottom:20px}
+  h1{font-size:24px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+  p{margin:0 0 26px;color:#B9C8C2;line-height:1.5}
+  button{appearance:none;border:0;border-radius:12px;padding:14px 26px;font:inherit;font-weight:700;
+    background:#3DDC97;color:#0C2621;box-shadow:0 4px 0 #23A973;cursor:pointer}
+  button:active{transform:translateY(2px);box-shadow:0 2px 0 #23A973}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#3DDC97" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 24a34 34 0 0 1 48 0"/><path d="M16 33a22 22 0 0 1 32 0"/><path d="M24 42a10 10 0 0 1 16 0"/>
+    <circle cx="32" cy="51" r="2.5" fill="#3DDC97"/><path d="M10 10l44 44" stroke="#F5F3EC"/>
+  </svg>
+  <h1>You're offline</h1>
+  <p>BorrowBoard needs a connection to load the board. Check your Wi-Fi or data and try again.</p>
+  <button type="button" id="retry">Try again</button>
+</main>
+<script>
+  var APP = "https://borrow-board.vercel.app/board";
+  function retry(){ location.replace(APP); }
+  document.getElementById("retry").addEventListener("click", retry);
+  window.addEventListener("online", retry);
+  // The WebView doesn't always fire "online", so check quietly and come back on our own.
+  setInterval(function () {
+    fetch(APP, { mode: "no-cors", cache: "no-store" }).then(retry, function () {});
+  }, 4000);
+</script>
+</body>
+</html>

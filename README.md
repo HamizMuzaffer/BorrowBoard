@@ -6,6 +6,10 @@
 One Next.js app: the landing page (`/`), sign-up and login (`/signup`, `/login`) and the app
 (`/board`, `/items/...`, `/my-stuff`). Accounts and data live in Supabase.
 
+## Android app
+
+A signed Android APK wraps the deployed site; see [`mobile/README.md`](mobile/README.md) to build it.
+
 ## Run it
 
 ```bash

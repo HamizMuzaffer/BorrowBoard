@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BorrowBoard mark (app/icon.svg), sized so the glyph sits inside the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="52.7"
+    android:viewportHeight="52.7">
+    <group android:translateX="5.35" android:translateY="6.85">
+        <path
+            android:pathData="M14,9v21h7.5a6.5,6.5 0,0 0,0 -13H18.5"
+            android:strokeColor="#0C2621"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M21.5,13.5 L18,17l3.5,3.5"
+            android:strokeColor="#0C2621"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
