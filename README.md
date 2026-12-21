@@ -33,6 +33,8 @@ npm run dev                  # http://localhost:3000
      request functions.
    - [`supabase/migrations/0003_profile_self_heal.sql`](supabase/migrations/0003_profile_self_heal.sql): lets a user create
      their own missing profile (the app does this on their next visit) and backfills any missing ones.
+   - [`supabase/migrations/0004_notifications.sql`](supabase/migrations/0004_notifications.sql): `notifications`, the
+     triggers that write them, and Realtime for that table (see Notifications below).
 5. Optional: `APP_TIME_ZONE` (default `Asia/Karachi`) sets which calendar day counts as "today" for Overdue.
 
 ## How auth works
@@ -56,6 +58,28 @@ Enforced in the database (`0002_lending.sql`), not only in the UI:
 - Requests change only through `request_item`, `approve_request`, `decline_request`, `mark_returned`, `cancel_request`,
   which check the caller: owners approve, decline and mark returned; borrowers cancel. Nobody can request their own item.
 - Past return dates are allowed (to test Overdue). A lent item can't be removed until it's returned.
+
+## Notifications
+
+Written by the database (`0004_notifications.sql`), so every way a request can change is covered, including the
+automatic decline of everyone else waiting when the owner approves one person:
+
+| Event | Who hears about it |
+| --- | --- |
+| Someone requests an item | the owner |
+| Request approved, declined, or marked returned | the borrower |
+| Request cancelled | the owner |
+| Item removed while people were waiting | each of them |
+| Loan past its return date | both sides, until it's marked returned |
+
+- Overdue alerts aren't stored (a date passing changes no row); [`lib/notifications.ts`](lib/notifications.ts) works
+  them out when it reads the list.
+- The bell in the top bar ([`components/notifications/NotificationBell.tsx`](components/notifications/NotificationBell.tsx))
+  subscribes to new rows with **Supabase Realtime**: a new one shows a toast and refreshes the page, so lists and
+  statuses update without a reload. If the live connection fails it checks every 30 seconds instead.
+- Each user can only read their own notifications (RLS); they're marked read through `mark_notifications_read`.
+- The live connection runs in the browser, so the page hands it the project URL and publishable key. That key is
+  public by design; RLS decides what anyone can read.
 
 ## Pages
 

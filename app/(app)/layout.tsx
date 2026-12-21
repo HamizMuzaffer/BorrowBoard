@@ -3,7 +3,10 @@ import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/Logo";
 import { AppNav, AppNavLinks } from "@/components/AppNav";
 import { UserMenu } from "@/components/auth/UserMenu";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { initials, requireUser } from "@/lib/auth";
+import { getNotifications } from "@/lib/notifications";
+import { supabaseEnv } from "@/lib/supabase/env";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
@@ -19,6 +22,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <Suspense fallback={<AppNavLinks />}>
             <AppNav />
           </Suspense>
+          <Suspense fallback={<span className="nbell nbell-loading" aria-hidden="true" />}>
+            <CurrentNotifications />
+          </Suspense>
           <Suspense fallback={<span className="umenu-loading" aria-hidden="true" />}>
             <CurrentUserMenu />
           </Suspense>
@@ -29,6 +35,12 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       </main>
     </div>
   );
+}
+
+async function CurrentNotifications() {
+  const user = await requireUser();
+  const { day, items, unread, overdue } = await getNotifications(user.id);
+  return <NotificationBell userId={user.id} day={day} items={items} unread={unread} overdue={overdue} realtime={supabaseEnv()} />;
 }
 
 async function CurrentUserMenu() {
