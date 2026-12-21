@@ -18,11 +18,11 @@ npm run dev                  # http://localhost:3000
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. **Project Settings → API keys:** copy the project URL and the *publishable* key into `.env.local`
-   (and into the Vercel project settings: add them **before** the first deploy, or redeploy after, because
-   `NEXT_PUBLIC_*` values are fixed at build time):
+   and into the Vercel project settings (then redeploy). Only server code uses them, so they need no
+   `NEXT_PUBLIC_` prefix:
    ```bash
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   SUPABASE_URL=https://your-project-ref.supabase.co
+   SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
 3. **Authentication → Sign In / Providers → Email:** keep Email on and **turn off "Confirm email"**,
    so a new account can sign in straight away (judges create users live).
