@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "The campus lending board. List what you can lend, approve requests, and see what is out, who has it, and when it is due back.",
 };
 
-export const viewport: Viewport = { themeColor: "#0C2621" };
+export const viewport: Viewport = { themeColor: "#0C2621", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

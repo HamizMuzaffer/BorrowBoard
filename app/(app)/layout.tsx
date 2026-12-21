@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/Logo";
+import { AppNav, AppNavLinks } from "@/components/AppNav";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { initials, requireUser } from "@/lib/auth";
 
@@ -15,10 +16,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               Borrow<b>Board</b>
             </span>
           </Link>
-          <nav className="appnav" aria-label="App">
-            <Link href="/board">The board</Link>
-            <Link href="/my-stuff">My Stuff</Link>
-          </nav>
+          <Suspense fallback={<AppNavLinks />}>
+            <AppNav />
+          </Suspense>
           <Suspense fallback={<span className="umenu-loading" aria-hidden="true" />}>
             <CurrentUserMenu />
           </Suspense>
