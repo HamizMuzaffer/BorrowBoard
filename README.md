@@ -4,7 +4,7 @@
 (TechX AI 2026 · Vibe Coding Challenge).
 
 One Next.js app: the landing page (`/`), sign-up and login (`/signup`, `/login`) and the app
-(`/board`, `/my-stuff`). Accounts and data live in Supabase.
+(`/board`, `/items/...`, `/my-stuff`). Accounts and data live in Supabase.
 
 ## Run it
 
@@ -26,9 +26,12 @@ npm run dev                  # http://localhost:3000
    ```
 3. **Authentication → Sign In / Providers → Email:** keep Email on and **turn off "Confirm email"**,
    so a new account can sign in straight away (judges create users live).
-4. **SQL Editor:** before anyone signs up, run [`supabase/migrations/0001_profiles.sql`](supabase/migrations/0001_profiles.sql).
-   It creates `public.profiles` (each user's display name), filled in automatically on sign-up.
-   Accounts created before this runs get no profile row.
+4. **SQL Editor:** run the migrations in order (each is safe to re-run):
+   - [`supabase/migrations/0001_profiles.sql`](supabase/migrations/0001_profiles.sql): `profiles` (each user's display name),
+     filled in on sign-up by a trigger.
+   - [`supabase/migrations/0002_lending.sql`](supabase/migrations/0002_lending.sql): `items`, `requests` and the
+     request functions.
+5. Optional: `APP_TIME_ZONE` (default `Asia/Karachi`) sets which calendar day counts as "today" for Overdue.
 
 ## How auth works
 
@@ -40,6 +43,26 @@ npm run dev                  # http://localhost:3000
   Cache Components is on, so call them only inside a `<Suspense>` boundary.
 - Login, sign-up and sign-out are Server Actions in [`app/actions/auth.ts`](app/actions/auth.ts).
   "Switch user" in the top bar signs out and returns to `/login`.
+
+## Lending rules
+
+Enforced in the database (`0002_lending.sql`), not only in the UI:
+
+- An item's status is never stored. It comes from its requests: an approved loan makes it **Lent out**, or **Overdue**
+  when the return date is before today; otherwise pending requests make it **Requested**; otherwise **Available**.
+- Only one approved loan per item (unique index). Approving one request declines the others; a lent item can't be requested.
+- Requests change only through `request_item`, `approve_request`, `decline_request`, `mark_returned`, `cancel_request`,
+  which check the caller: owners approve, decline and mark returned; borrowers cancel. Nobody can request their own item.
+- Past return dates are allowed (to test Overdue). A lent item can't be removed until it's returned.
+
+## Pages
+
+| Page | What it does |
+|---|---|
+| `/board` | All items; search by name, filter by category and "Available now" |
+| `/items/new` | List an item (name, category, notes) |
+| `/items/[id]` | Status and who has it; request with a return date; owner approves, declines, marks returned, edits, removes |
+| `/my-stuff` | Overdue first, then requests waiting on you, lent out, borrowed, your requests, your items |
 
 ## Links
 
