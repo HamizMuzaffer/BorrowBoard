@@ -8,7 +8,8 @@ session cookies, `proxy.ts`), so the pages can't be bundled into the APK: the ap
 - **Deploying the website updates the app.** Rebuild the APK only for native changes (icon, splash,
   config, Capacitor upgrades).
 - Only `borrow-board.vercel.app` opens inside the app; other links open in the browser.
-- No connection: `mobile/www/offline.html` shows, and the app reloads itself once the site is reachable.
+- If a page fails to load, `mobile/www/offline.html` shows. Offline, it reloads by itself once the site is reachable;
+  if the site answered with an error (e.g. a removed item's 404), it offers a way back to the board.
 - The Android back button goes back through pages, then exits.
 - `MainActivity` keeps the page clear of the status bar, navigation bar and keyboard (Android 15+ is edge to edge).
 

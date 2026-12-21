@@ -19,27 +19,46 @@
   button{appearance:none;border:0;border-radius:12px;padding:14px 26px;font:inherit;font-weight:700;
     background:#3DDC97;color:#0C2621;box-shadow:0 4px 0 #23A973;cursor:pointer}
   button:active{transform:translateY(2px);box-shadow:0 2px 0 #23A973}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<!-- Capacitor shows this page (server.errorPath) when a page fails to load: either the phone is
+     offline, or the site answered with an error (404, 5xx). A probe tells the two apart. -->
 <main>
-  <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#3DDC97" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 24a34 34 0 0 1 48 0"/><path d="M16 33a22 22 0 0 1 32 0"/><path d="M24 42a10 10 0 0 1 16 0"/>
-    <circle cx="32" cy="51" r="2.5" fill="#3DDC97"/><path d="M10 10l44 44" stroke="#F5F3EC"/>
-  </svg>
-  <h1>You're offline</h1>
-  <p>BorrowBoard needs a connection to load the board. Check your Wi-Fi or data and try again.</p>
-  <button type="button" id="retry">Try again</button>
+  <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#3DDC97"/><path d="M14 9v21h7.5a6.5 6.5 0 0 0 0-13H18.5" fill="none" stroke="#0C2621" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 13.5 18 17l3.5 3.5" fill="none" stroke="#0C2621" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <section id="checking"><p>Connecting…</p></section>
+  <section id="offline" hidden>
+    <h1>You're offline</h1>
+    <p>BorrowBoard needs a connection to load the board. It will reload as soon as you're back online.</p>
+    <button type="button" data-go>Try again</button>
+  </section>
+  <section id="failed" hidden>
+    <h1>That page couldn't load</h1>
+    <p>It may have been removed, or BorrowBoard is having a moment. Head back to the board.</p>
+    <button type="button" data-go>Back to the board</button>
+  </section>
 </main>
 <script>
   var APP = "https://borrow-board.vercel.app/board";
-  function retry(){ location.replace(APP); }
-  document.getElementById("retry").addEventListener("click", retry);
-  window.addEventListener("online", retry);
-  // The WebView doesn't always fire "online", so check quietly and come back on our own.
-  setInterval(function () {
-    fetch(APP, { mode: "no-cors", cache: "no-store" }).then(retry, function () {});
-  }, 4000);
+  var wasOffline = false, timer = null;
+  function go(){ location.replace(APP); }
+  function show(id){
+    ["checking","offline","failed"].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
+  }
+  function probe(){
+    fetch(APP, { mode: "no-cors", cache: "no-store" }).then(function () {
+      // Reachable: if we were offline the connection is back, so reload; otherwise the site sent an error.
+      if (wasOffline) { go(); } else { clearInterval(timer); show("failed"); }
+    }, function () {
+      wasOffline = true;
+      show("offline");
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", go); });
+  window.addEventListener("online", probe);
+  probe();
+  timer = setInterval(probe, 4000);
 </script>
 </body>
 </html>
