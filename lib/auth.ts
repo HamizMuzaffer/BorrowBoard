@@ -22,6 +22,11 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const meta = (claims.user_metadata ?? {}) as { name?: unknown };
   const metaName = typeof meta.name === "string" ? meta.name.trim() : "";
   const name = profile?.name || metaName || email.split("@")[0] || "Someone";
+  if (!profile) {
+    // Self-heal: the sign-up trigger normally creates this row, and items need it
+    // (items.owner_id → profiles). Allowed by 0003_profile_self_heal.sql.
+    await supabase.from("profiles").upsert({ id: claims.sub, name: name.slice(0, 40) }, { onConflict: "id", ignoreDuplicates: true });
+  }
   return { id: claims.sub, email, name };
 });
 

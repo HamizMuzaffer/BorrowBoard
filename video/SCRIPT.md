@@ -1,12 +1,27 @@
 # BorrowBoard explainer: video script (Remotion)
 
-**Length:** 90 s · **Composition:** `BorrowBoardExplainer`, 1920×1080, 30 fps, 2700 frames
-**Voice:** warm, quick, plain. About 200 words, which fits 90 s with room for the visuals.
+**Length:** about 2:15 · **Composition:** `BorrowBoardExplainer`, 1920×1080, 30 fps
+**Voice:** the final ElevenLabs voiceover is in [VOICEOVER.md](VOICEOVER.md): one clip per part, Part N → the matching scene.
+The **VO** lines below are the old draft; use VOICEOVER.md for the words. Its story is longer, so the times below are a guide only.
+Make each scene as long as its audio clip: measure each clip with `getAudioDurationInSeconds` from `@remotion/media-utils`,
+then set `durationInFrames = Math.ceil(seconds * 30) + 15` (half a second of breathing room).
 **Look:** the landing page's look. Ink `#0C2621` backgrounds, paper `#F5F3EC` cards, mint `#3DDC97` for actions,
 manila `#F2D58C` tags, red `#D93A40` only for Overdue. Bricolage Grotesque for headings, Inter for body text,
 JetBrains Mono for dates, Caveat for one or two hand-written notes.
 
 Each scene is one `<Sequence>`. Frames are counted from 0 at 30 fps.
+
+---
+
+## Scene 0 · NHU Technofest intro (VO Part 1, about 8 s)
+
+**On screen:** the ink background. "NHU TECHNOFEST" fades in, in JetBrains Mono, letter-spaced, in mint.
+Then **Team Juniors** in Bricolage Grotesque, with a manila tag swinging beneath it.
+A mono countdown reads **03:00:00** and starts ticking.
+On "Who has my stuff?", the countdown shrinks into the corner and stays there through the whole video,
+running down to 00:00:00 by Scene 9.
+
+**Motion:** each title fades and rises in 12 frames apart. The countdown is an `interpolate` over the whole composition.
 
 ---
 

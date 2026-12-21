@@ -31,6 +31,8 @@ npm run dev                  # http://localhost:3000
      filled in on sign-up by a trigger.
    - [`supabase/migrations/0002_lending.sql`](supabase/migrations/0002_lending.sql): `items`, `requests` and the
      request functions.
+   - [`supabase/migrations/0003_profile_self_heal.sql`](supabase/migrations/0003_profile_self_heal.sql): lets a user create
+     their own missing profile (the app does this on their next visit) and backfills any missing ones.
 5. Optional: `APP_TIME_ZONE` (default `Asia/Karachi`) sets which calendar day counts as "today" for Overdue.
 
 ## How auth works
