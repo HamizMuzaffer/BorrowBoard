@@ -1,0 +1,14 @@
+/* The app's own stylesheet (../../app/globals.css) is loaded first.
+   In a video every movement must come from the frame number, so the app's
+   CSS animations and transitions are switched off here. */
+.bb *,
+.bb *::before,
+.bb *::after,
+.bb {
+  animation: none !important;
+  transition: none !important;
+}
+html,
+body {
+  background: #0c2621;
+}

@@ -41,6 +41,7 @@ export default function Home() {
               </span>
             </a>
             <div className="navlinks">
+              <a className="nl" href={sections.watch}>Watch</a>
               <a className="nl" href={sections.ledger}>Who has what</a>
               <a className="nl" href={sections.how}>How it works</a>
               <a className="nl" href={sections.board}>The board</a>
@@ -121,6 +122,32 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* ---------- EXPLAINER VIDEO ---------- */}
+      <section id="watch" className="section">
+        <div className="wrap">
+          <div className="sec-head reveal">
+            <div>
+              <span className="label">Watch the 2-minute story</span>
+              <h2 className="h2">
+                From &ldquo;who has my stuff?&rdquo; to <em>built in three hours.</em>
+              </h2>
+            </div>
+            <p>NHU Technofest, Team Juniors: how BorrowBoard lists, lends, flags what is late and gets things back.</p>
+          </div>
+          <div className="film reveal">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/video/borrowboard-explainer-poster.jpg"
+              aria-label="BorrowBoard explainer video"
+            >
+              <source src="/video/borrowboard-explainer.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- LEDGER ---------- */}
       <section id="ledger" className="section">
@@ -374,6 +401,7 @@ export default function Home() {
               <span className="logo-word">Borrow<b>Board</b></span>
             </a>
             <nav aria-label="Footer">
+              <a href={sections.watch}>Watch</a>
               <a href={sections.ledger}>Who has what</a>
               <a href={sections.how}>How it works</a>
               <a href={sections.board}>The board</a>

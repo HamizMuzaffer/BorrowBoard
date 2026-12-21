@@ -1,10 +1,9 @@
 # BorrowBoard explainer: video script (Remotion)
 
 **Length:** about 2:15 · **Composition:** `BorrowBoardExplainer`, 1920×1080, 30 fps
-**Voice:** the final ElevenLabs voiceover is in [VOICEOVER.md](VOICEOVER.md): one clip per part, Part N → the matching scene.
-The **VO** lines below are the old draft; use VOICEOVER.md for the words. Its story is longer, so the times below are a guide only.
-Make each scene as long as its audio clip: measure each clip with `getAudioDurationInSeconds` from `@remotion/media-utils`,
-then set `durationInFrames = Math.ceil(seconds * 30) + 15` (half a second of breathing room).
+**Voice:** the final ElevenLabs voiceover is in [VOICEOVER.md](VOICEOVER.md), as one audio file.
+The **VO** lines below are the old draft; use VOICEOVER.md for the words. The times below are a guide only:
+start each scene where its line begins in the audio (VOICEOVER.md has the table of which line starts which scene).
 **Look:** the landing page's look. Ink `#0C2621` backgrounds, paper `#F5F3EC` cards, mint `#3DDC97` for actions,
 manila `#F2D58C` tags, red `#D93A40` only for Overdue. Bricolage Grotesque for headings, Inter for body text,
 JetBrains Mono for dates, Caveat for one or two hand-written notes.

@@ -11,6 +11,7 @@ export const links = {
 // In-page sections
 export const sections = {
   top: "#top",
+  watch: "#watch",
   ledger: "#ledger",
   how: "#how",
   board: "#board",
