@@ -42,7 +42,7 @@ npm run dev                  # http://localhost:3000
 - Server code reads the user with `getCurrentUser()` / `requireUser()` in [`lib/auth.ts`](lib/auth.ts).
   Cache Components is on, so call them only inside a `<Suspense>` boundary.
 - Login, sign-up and sign-out are Server Actions in [`app/actions/auth.ts`](app/actions/auth.ts).
-  "Switch user" in the top bar signs out and returns to `/login`.
+  The avatar menu in the top bar has Profile (`/profile`: edit your display name, see your record) and Log out.
 
 ## Lending rules
 
@@ -63,6 +63,7 @@ Enforced in the database (`0002_lending.sql`), not only in the UI:
 | `/items/new` | List an item (name, category, notes) |
 | `/items/[id]` | Status and who has it; request with a return date; owner approves, declines, marks returned, edits, removes |
 | `/my-stuff` | Overdue first, then requests waiting on you, lent out, borrowed, your requests, your items |
+| `/profile` | Edit your display name, your counts and on-time return record, log out |
 
 ## Links
 

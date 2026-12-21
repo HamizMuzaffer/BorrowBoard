@@ -17,8 +17,11 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!claims) return null;
 
   const email = typeof claims.email === "string" ? claims.email : "";
+  // The profile row is the source of truth for the display name (editable on /profile).
+  const { data: profile } = await supabase.from("profiles").select("name").eq("id", claims.sub).maybeSingle();
   const meta = (claims.user_metadata ?? {}) as { name?: unknown };
-  const name = typeof meta.name === "string" && meta.name.trim() ? meta.name.trim() : email.split("@")[0] || "Someone";
+  const metaName = typeof meta.name === "string" ? meta.name.trim() : "";
+  const name = profile?.name || metaName || email.split("@")[0] || "Someone";
   return { id: claims.sub, email, name };
 });
 

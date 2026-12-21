@@ -9,7 +9,7 @@ export default function LoginPage() {
     <div className="auth-card">
       <span className="label">Welcome back</span>
       <h1 className="h2">Log in</h1>
-      <p className="auth-sub">Switching user? Log in with their email and password.</p>
+      <p className="auth-sub">Log in with your email and password.</p>
       {/* Reads the URL, so it sits in its own boundary and the page stays static. */}
       <Suspense fallback={null}>
         <SignupDoneNotice />

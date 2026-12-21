@@ -116,3 +116,26 @@ export async function getMyStuff(userId: string) {
     myRequests,
   };
 }
+
+/** Calendar day (YYYY-MM-DD, campus time zone) of a timestamp. */
+function dayOf(ts: string) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ts));
+}
+
+/** Counts for the profile page, including the borrower's on-time return record. */
+export async function getProfileStats(userId: string) {
+  const { day, items } = await getBoardItems();
+  const mine = items.filter((i) => i.owner_id === userId);
+  const borrowedNow = items.filter((i) => i.loan?.borrower_id === userId);
+  const returnedByMe = items.flatMap((i) => i.history.filter((r) => r.borrower_id === userId && r.status === "returned" && r.returned_at));
+  const onTime = returnedByMe.filter((r) => dayOf(r.returned_at!) <= r.return_date).length;
+  return {
+    listed: mine.length,
+    lentNow: mine.filter((i) => i.loan).length,
+    borrowedNow: borrowedNow.length,
+    overdueNow: borrowedNow.filter((i) => i.status === "overdue").length + mine.filter((i) => i.status === "overdue").length,
+    returned: returnedByMe.length,
+    onTime,
+    day,
+  };
+}

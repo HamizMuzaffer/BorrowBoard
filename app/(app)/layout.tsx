@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/Logo";
-import { signOut } from "@/app/actions/auth";
+import { UserMenu } from "@/components/auth/UserMenu";
 import { initials, requireUser } from "@/lib/auth";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
@@ -19,8 +19,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <Link href="/board">The board</Link>
             <Link href="/my-stuff">My Stuff</Link>
           </nav>
-          <Suspense fallback={<span className="user-chip is-loading" aria-hidden="true" />}>
-            <UserMenu />
+          <Suspense fallback={<span className="umenu-loading" aria-hidden="true" />}>
+            <CurrentUserMenu />
           </Suspense>
         </div>
       </header>
@@ -31,22 +31,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   );
 }
 
-async function UserMenu() {
+async function CurrentUserMenu() {
   const user = await requireUser();
-  return (
-    <div className="user-chip">
-      <span className="avatar" style={{ background: "#3DDC97", color: "#0C2621" }}>
-        {initials(user.name)}
-      </span>
-      <span className="user-name">
-        <span className="user-label">Signed in as</span>
-        {user.name}
-      </span>
-      <form action={signOut}>
-        <button className="btn btn-sm btn-switch" type="submit">
-          Switch user
-        </button>
-      </form>
-    </div>
-  );
+  return <UserMenu name={user.name} email={user.email} initials={initials(user.name)} />;
 }

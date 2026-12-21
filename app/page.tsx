@@ -235,7 +235,7 @@ export default function Home() {
                   <span className="avatar" style={{ background: "#0C2621", color: "#3DDC97" }}>AR</span>
                   <div>
                     <div style={{ fontWeight: 700 }}>Ali R.</div>
-                    <div className="switch-user">Acting as Ali · switch user</div>
+                    <div className="switch-user">Signed in · Profile · Log out</div>
                   </div>
                 </div>
                 <span className="badge st-overdue">1 overdue</span>
