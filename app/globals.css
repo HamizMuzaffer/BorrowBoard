@@ -423,7 +423,7 @@ body{margin:0}
 .umenu-out button svg{color:var(--red-ink)}
 .umenu-out button:disabled{opacity:.6;cursor:progress}
 @keyframes pop-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
-@media (max-width:560px){.umenu-name{display:none}.umenu-btn{padding-right:10px}}
+@media (max-width:820px){.umenu-name{display:none}.umenu-btn{padding-right:10px}}
 
 /* ---------- notifications bell ---------- */
 .nbell{position:relative;margin-right:-16px}
