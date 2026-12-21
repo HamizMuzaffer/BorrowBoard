@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BorrowBoard — landing page
 
-## Getting Started
+**Lend it. Track it. Get it back.** The marketing site for BorrowBoard, the campus lending board
+(TechX AI 2026 · Vibe Coding Challenge).
 
-First, run the development server:
+The app itself (login, board, My Stuff) is a separate Next.js project. This repo is only the landing page.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Point the buttons at the app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every outbound link is in [`lib/links.ts`](lib/links.ts). Set the app's URL with an env var
+(locally in `.env.local`, or in the Vercel project settings):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXT_PUBLIC_APP_URL=https://your-app.vercel.app
+```
 
-## Learn More
+| Button | Goes to |
+|---|---|
+| Log in, Start lending, Request, Approve, Nudge | `{APP_URL}/login` |
+| Open My Stuff | `{APP_URL}/my-stuff` |
+| Open the full board, Browse the board | `{APP_URL}/board` |
+| List your first item | `{APP_URL}/items/new` |
 
-To learn more about Next.js, take a look at the following resources:
+Change the paths in `lib/links.ts` if the app uses different routes. Defaults to `http://localhost:3001`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Theme (for the app team)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All styling lives in [`app/globals.css`](app/globals.css); tokens are the CSS variables at the top.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Colours:** ink `#0C2621`, mint `#3DDC97` (mint text `#0E7A55`), paper `#F5F3EC`, manila `#F2D58C`.
+- **Fonts:** Bricolage Grotesque (headings), Inter (body), JetBrains Mono (dates, labels), Caveat (hand-written notes, sparingly).
+- **Statuses:** `.badge` + `.st-available | .st-requested | .st-lent | .st-overdue | .st-returned`.
+  Overdue is the only solid red badge. Rule: lent, return date before today, not returned.
+- **Logo:** `components/Logo.tsx` (`<LogoMark tone="mint" | "ink" />`) and `app/icon.svg`.
+- **Motion:** entrance rise, scroll reveals (`animation-timeline: view()`), stamp slam, swinging tag.
+  All motion turns off under `prefers-reduced-motion`.
