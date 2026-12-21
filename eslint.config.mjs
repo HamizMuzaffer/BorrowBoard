@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // The Remotion video is its own project with its own config.
     "video/**",
+    // The Android shell (Capacitor) and its build output.
+    "android/**",
   ]),
 ]);
 
