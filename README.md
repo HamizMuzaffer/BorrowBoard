@@ -1,36 +1,52 @@
-# BorrowBoard — landing page
+# BorrowBoard
 
-**Lend it. Track it. Get it back.** The marketing site for BorrowBoard, the campus lending board
+**Lend it. Track it. Get it back.** The campus lending board
 (TechX AI 2026 · Vibe Coding Challenge).
 
-The app itself (login, board, My Stuff) is a separate Next.js project. This repo is only the landing page.
+One Next.js app: the landing page (`/`), sign-up and login (`/signup`, `/login`) and the app
+(`/board`, `/my-stuff`). Accounts and data live in Supabase.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+cp .env.example .env.local   # then fill in your Supabase keys
+npm run dev                  # http://localhost:3000
 ```
 
-## Point the buttons at the app
+## Supabase setup (once)
 
-Every outbound link is in [`lib/links.ts`](lib/links.ts). Set the app's URL with an env var
-(locally in `.env.local`, or in the Vercel project settings):
+1. Create a project at [supabase.com](https://supabase.com).
+2. **Project Settings → API keys:** copy the project URL and the *publishable* key into `.env.local`
+   (and into the Vercel project settings: add them **before** the first deploy, or redeploy after, because
+   `NEXT_PUBLIC_*` values are fixed at build time):
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   ```
+3. **Authentication → Sign In / Providers → Email:** keep Email on and **turn off "Confirm email"**,
+   so a new account can sign in straight away (judges create users live).
+4. **SQL Editor:** before anyone signs up, run [`supabase/migrations/0001_profiles.sql`](supabase/migrations/0001_profiles.sql).
+   It creates `public.profiles` (each user's display name), filled in automatically on sign-up.
+   Accounts created before this runs get no profile row.
 
-```bash
-NEXT_PUBLIC_APP_URL=https://your-app.vercel.app
-```
+## How auth works
 
-| Button | Goes to |
-|---|---|
-| Log in, Start lending, Request, Approve, Nudge | `{APP_URL}/login` |
-| Open My Stuff | `{APP_URL}/my-stuff` |
-| Open the full board, Browse the board | `{APP_URL}/board` |
-| List your first item | `{APP_URL}/items/new` |
+- Email + password through Supabase Auth. Sign-up asks for a name, stored on the user and copied into `profiles`.
+- [`proxy.ts`](proxy.ts) (Next 16's replacement for `middleware.ts`) refreshes the session cookie on app and auth
+  pages, sends signed-out visitors to `/login`, and sends signed-in visitors from `/login` or `/signup` to `/board`.
+  The landing page skips it and stays fully static.
+- Server code reads the user with `getCurrentUser()` / `requireUser()` in [`lib/auth.ts`](lib/auth.ts).
+  Cache Components is on, so call them only inside a `<Suspense>` boundary.
+- Login, sign-up and sign-out are Server Actions in [`app/actions/auth.ts`](app/actions/auth.ts).
+  "Switch user" in the top bar signs out and returns to `/login`.
 
-Change the paths in `lib/links.ts` if the app uses different routes. Defaults to `http://localhost:3001`.
+## Links
 
-## Theme (for the app team)
+Every app link on the landing page is in [`lib/links.ts`](lib/links.ts): Log in → `/login`, Start lending → `/signup`,
+Browse the board → `/board`, Open My Stuff → `/my-stuff`, List your first item → `/items/new`.
+
+## Theme
 
 All styling lives in [`app/globals.css`](app/globals.css); tokens are the CSS variables at the top.
 

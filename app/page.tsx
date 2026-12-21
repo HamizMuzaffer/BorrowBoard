@@ -45,7 +45,7 @@ export default function Home() {
               <a className="nl" href={sections.how}>How it works</a>
               <a className="nl" href={sections.board}>The board</a>
               <a className="nl keep" href={links.login}>Log in</a>
-              <a className="btn btn-mint" href={links.login}>Start lending</a>
+              <a className="btn btn-mint" href={links.signup}>Start lending</a>
             </div>
           </nav>
 
@@ -69,7 +69,7 @@ export default function Home() {
                 List the things you can lend. Friends request them, you approve, and the whole campus can see what is out, who has it, and when it is due back.
               </p>
               <div className="cta-row">
-                <a className="btn btn-mint" href={links.login}>
+                <a className="btn btn-mint" href={links.signup}>
                   Start lending <Arrow />
                 </a>
                 <a className="btn btn-ghost" href={sections.board}>See what is free</a>
